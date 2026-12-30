@@ -1,78 +1,103 @@
-# Task 2: Quarterly User Access Review
+# Quarterly User Access Review
 
-## Project Overview
+> **Task 2 · Q3 2026–27 · Ghatpath Coach Lines (fictional case study)**  
+> Review date: **30 November 2026**
 
-This project performs a quarterly user access review for Ghatpath Coach Lines to identify accounts that should no longer have access to company systems.
+## Project overview
 
-The review focuses on former employees, expired contractors, directory accounts and VPN accounts to identify potential access-control issues and security risks.
+This project documents a quarterly access review across the directory, Booking Console, Finance and VPN using the supplied HR records, system exports and access policy. It identifies account-lifecycle, role-assignment and segregation-of-duties concerns from the provided synthetic data. No live systems were accessed and no accounts were changed.
 
 ## Objectives
 
-- Identify employees who have left the organization.
-- Check whether former employees still have enabled directory accounts.
-- Review VPN accounts using employee usernames.
-- Identify contractors whose access-end dates have passed.
-- Document security findings and recommend remediation actions.
-- Prioritize urgent access-related security risks.
+- Map exported accounts to the applicable employee or contractor records.
+- Identify enabled access for leavers and expired contractors, post-exit activity, dormant or unmatched accounts, unregistered services, excess roles and SoD conflicts.
+- Preserve evidence, apply the policy severity and action requirements, and provide prioritized remediation guidance.
+- Retain the source kit and the complete review working papers for repeatability.
 
-## Review Scope
+## Review methodology and workflow
 
-The review covers:
+1. Reviewed the supplied access standard and used its **30 November 2026** review date and account-enabled definitions.
+2. Mapped accounts by the policy-defined order: directory employee ID / contractor email / unique normalized name; Booking Console email and legacy-domain mapping; Finance user code; then VPN username.
+3. Normalized the documented date and timestamp formats, compared UTC activity after conversion to IST, and applied the policy’s precedence rules, role matrix and four SoD rules.
+4. Recorded evidence, severity and action in the findings register; documented the urgent post-exit activity separately; and retained a working workbook and source exports.
+5. Ran the supplied shape checker. It validates finding format and export references; it does not independently establish completeness or correctness.
 
-1. HR employee roster.
-2. Contractor records.
-3. Main directory account exports.
-4. VPN account exports.
-5. Access control policies.
+The review covers **261 exported accounts**: 243 person accounts matched to HR records, 6 unmatched person accounts and 12 accounts classified as non-person, as reported in the review report.
 
-## Key Findings
+## Technologies and tools
 
-The completed analysis identified **48 findings** across different severity levels.
+| Tool / format | Use |
+|---|---|
+| CSV | Findings, identity mapping, source exports, policy matrices and registers |
+| Python 3.9+ (standard library) | Supplied findings shape/reference checker |
+| Excel-compatible workbook (`.xlsx`) | Review workings and supporting analysis |
+| GitHub Markdown | Review reports, escalation memo and project documentation |
 
-| Severity | Findings |
+## Severity classification
+
+| Severity | Policy application | Findings |
+|---|---|---:|
+| Critical | Post-exit activity (AR-2) | 3 |
+| High | Leaver access, expired contractors, unmatched accounts and SoD conflicts | 22 |
+| Medium | Excess roles, unregistered services and orphaned owners | 12 |
+| Low | Dormant accounts | 11 |
+| **Total** |  | **48** |
+
+## Key findings summary
+
+| Finding type | Count |
 |---|---:|
-| Critical | 3 |
-| High | 22 |
-| Medium | 12 |
-| Low | 11 |
+| Post-exit activity | 3 |
+| Enabled leaver accounts | 9 |
+| Expired contractor accounts | 3 |
+| Excess roles | 8 |
+| Dormant accounts | 11 |
+| Unmatched accounts | 4 |
+| Unregistered service accounts | 3 |
+| Orphaned service-account owner | 1 |
+| Segregation-of-duties conflicts | 6 |
 | **Total** | **48** |
 
-The findings include access-control issues involving former employees, contractor access and account status.
+The three Critical findings concern post-exit activity across directory and VPN accounts for one former employee and a Booking Console account for another. The report also identifies 12 High findings involving enabled leaver/expired-contractor access and six High SoD conflicts. The escalation memo preserves the observed evidence and immediate response recommendations without inferring intent.
 
 ## Deliverables
 
-| File | Description |
+| Deliverable | Description |
 |---|---|
-| `findings.csv` | Detailed security findings and recommended actions |
-| `identity_map.csv` | Mapping of exported accounts to HR identities |
-| `ACCESS-REVIEW-REPORT.md` | Complete access review report |
-| `ESCALATION.md` | Urgent security issues and IT escalation message |
-| `QUICK-REVIEW.md` | Summary of the initial review |
-| `review_workings.xlsx` | Working spreadsheet containing review data |
- 
-## Recommended Remediation
+| [Access review report](reports/ACCESS-REVIEW-REPORT.md) | Scope, findings analysis, risks, data issues, method and limitations |
+| [Escalation memo](reports/ESCALATION.md) | Post-exit activity evidence and immediate response actions |
+| [Quick review](reports/QUICK-REVIEW.md) | Action-focused review summary and IT message |
+| [Findings register](data/findings.csv) | 48 policy-referenced findings with evidence, severity and action |
+| [Identity map](data/identity_map.csv) | Account-to-person mapping for the exported accounts |
+| [Review workbook](workbook/review_workings.xlsx) | Working analysis workbook |
+| [Original task kit](source-data/torodo-cyber-security-task-2/README.md) | Supplied instructions, policies, exports, templates and checker |
+| [Previous repository README](source-data/original-root-README.md) | Preserved copy of the pre-reorganization landing page |
+| [Original submission notes](source-data/submission-notes/README.md) | Preserved copy of the submission-folder README |
 
-- Disable accounts belonging to former employees.
-- Review and disable expired contractor accounts.
-- Investigate post-exit account activity.
-- Review VPN access and remove unauthorized access.
-- Maintain periodic access reviews.
-- Document all remediation actions for audit purposes.
+## Recommended remediation
 
-## Validation
+- Escalate the three post-exit activity findings today; preserve relevant directory, Booking Console and VPN logs, and disable all accounts for the two affected former employees through the organization’s incident process.
+- Disable enabled leaver and expired-contractor accounts within the policy’s one-working-day window; notify contractor sponsors.
+- Resolve the six SoD conflicts by removing one conflicting role or recording the policy-required signed exception and compensating control; revise role-matrix combinations identified in the report.
+- Remove excess roles, resolve unmatched identities, register or disable unregistered services, assign a new owner to the orphaned service account, and review dormant accounts within the timeframes in the findings register.
 
-The completed review was checked using the supplied validation script.
+These are recommendations from synthetic exports only; no remediation was performed as part of this review.
 
-**Validation result: 17 PASS, 0 FAIL.**
+## Validation results
+
+- Supplied findings checker: **17 PASS, 0 FAIL** (result recorded with the original submission). It checks file shape, allowed codes/severities, account and person references, duplicates, evidence and actions; it is not a completeness or correctness audit.
+- Review workbook: verified as a valid OOXML ZIP archive with `xl/workbook.xml` and 16 worksheet XML files.
+- Repository links and expected deliverables: verified as part of this reorganization.
+- GitHub secret scanning: **no open alerts** were returned for this repository. This is not a substitute for protecting any real credentials; the case-study data is documented as synthetic.
+
+To repeat the supplied shape check from the repository root:
+
+```bash
+python source-data/torodo-cyber-security-task-2/tools/check_findings.py \
+  data/findings.csv \
+  --kit source-data/torodo-cyber-security-task-2
+```
 
 ## Conclusion
 
-This project demonstrates a practical approach to user access reviews, identity mapping, account lifecycle management and defensive security.
-
-It highlights the importance of removing unnecessary access promptly to reduce unauthorized access risks and strengthen an organization's security posture.
-
----
-
-**Project:** Task 2 – Quarterly User Access Review  
-**Organization:** Ghatpath Coach Lines (Fictional Case Study)  
-**Category:** Cybersecurity | Identity and Access Management (IAM) | Access Control
+The review provides an auditable, policy-based view of access risks across the four in-scope systems and preserves its findings, evidence, working materials and original source kit. It highlights the need for timely account deprovisioning, investigation of post-exit activity, and stronger role/SoD governance. All organization, identities and records in this case study are fictional and the exports are synthetic.
